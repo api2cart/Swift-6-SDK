@@ -247,6 +247,7 @@ Sources/OpenAPIClient/Models/OrderCalculateTax.swift
 Sources/OpenAPIClient/Models/OrderInfo200Response.swift
 Sources/OpenAPIClient/Models/OrderInvoice.swift
 Sources/OpenAPIClient/Models/OrderInvoiceAdd.swift
+Sources/OpenAPIClient/Models/OrderInvoiceAddItemsInner.swift
 Sources/OpenAPIClient/Models/OrderInvoiceComment.swift
 Sources/OpenAPIClient/Models/OrderInvoiceItem.swift
 Sources/OpenAPIClient/Models/OrderInvoiceTotals.swift
@@ -719,6 +720,7 @@ docs/OrderCalculateTax.md
 docs/OrderInfo200Response.md
 docs/OrderInvoice.md
 docs/OrderInvoiceAdd.md
+docs/OrderInvoiceAddItemsInner.md
 docs/OrderInvoiceComment.md
 docs/OrderInvoiceItem.md
 docs/OrderInvoiceTotals.md
