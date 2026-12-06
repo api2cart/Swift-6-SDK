@@ -305,6 +305,7 @@ Sources/OpenAPIClient/Models/Product.swift
 Sources/OpenAPIClient/Models/ProductAdd.swift
 Sources/OpenAPIClient/Models/ProductAdd200Response.swift
 Sources/OpenAPIClient/Models/ProductAdd200ResponseResult.swift
+Sources/OpenAPIClient/Models/ProductAddAdvancedPricesInner.swift
 Sources/OpenAPIClient/Models/ProductAddBatch.swift
 Sources/OpenAPIClient/Models/ProductAddBatchPayloadInner.swift
 Sources/OpenAPIClient/Models/ProductAddBatchPayloadInnerAdvancedPricesInner.swift
@@ -779,6 +780,7 @@ docs/ProductAPI.md
 docs/ProductAdd.md
 docs/ProductAdd200Response.md
 docs/ProductAdd200ResponseResult.md
+docs/ProductAddAdvancedPricesInner.md
 docs/ProductAddBatch.md
 docs/ProductAddBatchPayloadInner.md
 docs/ProductAddBatchPayloadInnerAdvancedPricesInner.md
