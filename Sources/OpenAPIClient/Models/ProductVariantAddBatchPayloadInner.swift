@@ -47,6 +47,8 @@ public struct ProductVariantAddBatchPayloadInner: Sendable, Codable, JSONEncodab
     public var warehouseId: String?
     public var quantity: Double?
     public var manageStock: Bool?
+    public var minOrderQuantity: Int?
+    public var maxOrderQuantity: Int?
     public var inStock: Bool?
     public var storeId: String?
     public var langId: String?
@@ -75,7 +77,7 @@ public struct ProductVariantAddBatchPayloadInner: Sendable, Codable, JSONEncodab
     public var upSellProductsIds: [String]?
     public var crossSellProductsIds: [String]?
 
-    public init(productId: String, combination: [ProductVariantAddBatchPayloadInnerCombinationInner], name: String? = nil, description: String? = nil, shortDescription: String? = nil, sku: String, model: String? = nil, price: Double? = nil, oldPrice: Double? = nil, costPrice: Double? = nil, specialPrice: Double? = nil, spriceCreate: String? = nil, spriceExpire: String? = nil, advancedPrices: [ProductUpdateBatchPayloadInnerAdvancedPricesInner]? = nil, metaTitle: Double? = nil, metaDescription: Double? = nil, metaKeywords: [String]? = nil, categoriesIds: [String]? = nil, storesIds: [String]? = nil, weight: Double? = nil, width: Double? = nil, height: Double? = nil, length: Double? = nil, weightUnit: String? = nil, warehouseId: String? = nil, quantity: Double? = nil, manageStock: Bool? = nil, inStock: Bool? = nil, storeId: String? = nil, langId: String? = nil, taxClassId: String? = nil, backorderStatus: String? = nil, status: String? = nil, visible: String? = nil, isVirtual: Bool? = nil, downloadable: Bool? = nil, isDefault: Bool? = nil, upc: String? = nil, isbn: String? = nil, mpn: String? = nil, ean: String? = nil, barcode: String? = nil, availableForSale: Bool? = nil, isFreeShipping: Bool? = nil, taxable: Bool? = nil, seoUrl: String? = nil, manufacturerId: String? = nil, harmonizedSystemCode: String? = nil, marketplaceItemProperties: JSONValue? = nil, images: [ProductAddBatchPayloadInnerImagesInner]? = nil, productImagesIds: [String]? = nil, relatedProductsIds: [String]? = nil, upSellProductsIds: [String]? = nil, crossSellProductsIds: [String]? = nil) {
+    public init(productId: String, combination: [ProductVariantAddBatchPayloadInnerCombinationInner], name: String? = nil, description: String? = nil, shortDescription: String? = nil, sku: String, model: String? = nil, price: Double? = nil, oldPrice: Double? = nil, costPrice: Double? = nil, specialPrice: Double? = nil, spriceCreate: String? = nil, spriceExpire: String? = nil, advancedPrices: [ProductUpdateBatchPayloadInnerAdvancedPricesInner]? = nil, metaTitle: Double? = nil, metaDescription: Double? = nil, metaKeywords: [String]? = nil, categoriesIds: [String]? = nil, storesIds: [String]? = nil, weight: Double? = nil, width: Double? = nil, height: Double? = nil, length: Double? = nil, weightUnit: String? = nil, warehouseId: String? = nil, quantity: Double? = nil, manageStock: Bool? = nil, minOrderQuantity: Int? = nil, maxOrderQuantity: Int? = nil, inStock: Bool? = nil, storeId: String? = nil, langId: String? = nil, taxClassId: String? = nil, backorderStatus: String? = nil, status: String? = nil, visible: String? = nil, isVirtual: Bool? = nil, downloadable: Bool? = nil, isDefault: Bool? = nil, upc: String? = nil, isbn: String? = nil, mpn: String? = nil, ean: String? = nil, barcode: String? = nil, availableForSale: Bool? = nil, isFreeShipping: Bool? = nil, taxable: Bool? = nil, seoUrl: String? = nil, manufacturerId: String? = nil, harmonizedSystemCode: String? = nil, marketplaceItemProperties: JSONValue? = nil, images: [ProductAddBatchPayloadInnerImagesInner]? = nil, productImagesIds: [String]? = nil, relatedProductsIds: [String]? = nil, upSellProductsIds: [String]? = nil, crossSellProductsIds: [String]? = nil) {
         self.productId = productId
         self.combination = combination
         self.name = name
@@ -103,6 +105,8 @@ public struct ProductVariantAddBatchPayloadInner: Sendable, Codable, JSONEncodab
         self.warehouseId = warehouseId
         self.quantity = quantity
         self.manageStock = manageStock
+        self.minOrderQuantity = minOrderQuantity
+        self.maxOrderQuantity = maxOrderQuantity
         self.inStock = inStock
         self.storeId = storeId
         self.langId = langId
@@ -160,6 +164,8 @@ public struct ProductVariantAddBatchPayloadInner: Sendable, Codable, JSONEncodab
         case warehouseId = "warehouse_id"
         case quantity
         case manageStock = "manage_stock"
+        case minOrderQuantity = "min_order_quantity"
+        case maxOrderQuantity = "max_order_quantity"
         case inStock = "in_stock"
         case storeId = "store_id"
         case langId = "lang_id"
@@ -220,6 +226,8 @@ public struct ProductVariantAddBatchPayloadInner: Sendable, Codable, JSONEncodab
         try container.encodeIfPresent(warehouseId, forKey: .warehouseId)
         try container.encodeIfPresent(quantity, forKey: .quantity)
         try container.encodeIfPresent(manageStock, forKey: .manageStock)
+        try container.encodeIfPresent(minOrderQuantity, forKey: .minOrderQuantity)
+        try container.encodeIfPresent(maxOrderQuantity, forKey: .maxOrderQuantity)
         try container.encodeIfPresent(inStock, forKey: .inStock)
         try container.encodeIfPresent(storeId, forKey: .storeId)
         try container.encodeIfPresent(langId, forKey: .langId)

@@ -45,6 +45,8 @@ public struct ProductAddBatchPayloadInner: Sendable, Codable, JSONEncodable, Has
     public var bestOffer: Double?
     public var quantity: Double?
     public var manageStock: Bool?
+    public var minOrderQuantity: Int?
+    public var maxOrderQuantity: Int?
     public var productType: String?
     public var marketplaceItemProperties: JSONValue?
     public var specifics: JSONValue?
@@ -94,7 +96,7 @@ public struct ProductAddBatchPayloadInner: Sendable, Codable, JSONEncodable, Has
     public var tags: [String]?
     public var files: [ProductAddFilesInner]?
 
-    public init(name: String? = nil, description: String? = nil, shortDescription: String? = nil, sku: String? = nil, model: String? = nil, asin: String? = nil, upc: String? = nil, ean: String? = nil, gtin: String? = nil, mpn: String? = nil, isbn: String? = nil, barcode: String? = nil, price: Double? = nil, oldPrice: Double? = nil, costPrice: Double? = nil, specialPrice: Double? = nil, spriceCreate: String? = nil, spriceExpire: String? = nil, availFrom: String? = nil, advancedPrices: [ProductAddBatchPayloadInnerAdvancedPricesInner]? = nil, fixedCostShippingPrice: Double? = nil, buyitnowPrice: Double? = nil, reservePrice: Double? = nil, bestOffer: Double? = nil, quantity: Double? = nil, manageStock: Bool? = nil, productType: String? = nil, marketplaceItemProperties: JSONValue? = nil, specifics: JSONValue? = nil, isFreeShipping: Bool? = nil, taxable: Bool? = nil, status: String? = nil, condition: String? = nil, conditionDescription: String? = nil, visible: String? = nil, availableForView: Bool? = nil, availableForSale: Bool? = nil, isVirtual: Bool? = nil, inStock: Bool? = nil, type: String? = nil, listingType: String? = nil, listingDuration: String? = nil, downloadable: Bool? = nil, weight: Double? = nil, length: Double? = nil, width: Double? = nil, height: Double? = nil, weightUnit: String? = nil, dimensionsUnit: String? = nil, storeId: String? = nil, langId: String? = nil, categoryId: String? = nil, warehouseId: String? = nil, categoriesIds: [String]? = nil, relatedProductsIds: [String]? = nil, upSellProductsIds: [String]? = nil, crossSellProductsIds: [String]? = nil, storesIds: [String]? = nil, taxClassId: String? = nil, salesTax: ProductAddBatchPayloadInnerSalesTax? = nil, metaTitle: String? = nil, metaDescription: String? = nil, metaKeywords: [String]? = nil, searchKeywords: [String]? = nil, harmonizedSystemCode: String? = nil, url: String? = nil, seoUrl: String? = nil, externalProductLink: String? = nil, manufacturer: String? = nil, manufacturerId: String? = nil, backorderStatus: String? = nil, images: [ProductAddBatchPayloadInnerImagesInner]? = nil, tags: [String]? = nil, files: [ProductAddFilesInner]? = nil) {
+    public init(name: String? = nil, description: String? = nil, shortDescription: String? = nil, sku: String? = nil, model: String? = nil, asin: String? = nil, upc: String? = nil, ean: String? = nil, gtin: String? = nil, mpn: String? = nil, isbn: String? = nil, barcode: String? = nil, price: Double? = nil, oldPrice: Double? = nil, costPrice: Double? = nil, specialPrice: Double? = nil, spriceCreate: String? = nil, spriceExpire: String? = nil, availFrom: String? = nil, advancedPrices: [ProductAddBatchPayloadInnerAdvancedPricesInner]? = nil, fixedCostShippingPrice: Double? = nil, buyitnowPrice: Double? = nil, reservePrice: Double? = nil, bestOffer: Double? = nil, quantity: Double? = nil, manageStock: Bool? = nil, minOrderQuantity: Int? = nil, maxOrderQuantity: Int? = nil, productType: String? = nil, marketplaceItemProperties: JSONValue? = nil, specifics: JSONValue? = nil, isFreeShipping: Bool? = nil, taxable: Bool? = nil, status: String? = nil, condition: String? = nil, conditionDescription: String? = nil, visible: String? = nil, availableForView: Bool? = nil, availableForSale: Bool? = nil, isVirtual: Bool? = nil, inStock: Bool? = nil, type: String? = nil, listingType: String? = nil, listingDuration: String? = nil, downloadable: Bool? = nil, weight: Double? = nil, length: Double? = nil, width: Double? = nil, height: Double? = nil, weightUnit: String? = nil, dimensionsUnit: String? = nil, storeId: String? = nil, langId: String? = nil, categoryId: String? = nil, warehouseId: String? = nil, categoriesIds: [String]? = nil, relatedProductsIds: [String]? = nil, upSellProductsIds: [String]? = nil, crossSellProductsIds: [String]? = nil, storesIds: [String]? = nil, taxClassId: String? = nil, salesTax: ProductAddBatchPayloadInnerSalesTax? = nil, metaTitle: String? = nil, metaDescription: String? = nil, metaKeywords: [String]? = nil, searchKeywords: [String]? = nil, harmonizedSystemCode: String? = nil, url: String? = nil, seoUrl: String? = nil, externalProductLink: String? = nil, manufacturer: String? = nil, manufacturerId: String? = nil, backorderStatus: String? = nil, images: [ProductAddBatchPayloadInnerImagesInner]? = nil, tags: [String]? = nil, files: [ProductAddFilesInner]? = nil) {
         self.name = name
         self.description = description
         self.shortDescription = shortDescription
@@ -121,6 +123,8 @@ public struct ProductAddBatchPayloadInner: Sendable, Codable, JSONEncodable, Has
         self.bestOffer = bestOffer
         self.quantity = quantity
         self.manageStock = manageStock
+        self.minOrderQuantity = minOrderQuantity
+        self.maxOrderQuantity = maxOrderQuantity
         self.productType = productType
         self.marketplaceItemProperties = marketplaceItemProperties
         self.specifics = specifics
@@ -198,6 +202,8 @@ public struct ProductAddBatchPayloadInner: Sendable, Codable, JSONEncodable, Has
         case bestOffer = "best_offer"
         case quantity
         case manageStock = "manage_stock"
+        case minOrderQuantity = "min_order_quantity"
+        case maxOrderQuantity = "max_order_quantity"
         case productType = "product_type"
         case marketplaceItemProperties = "marketplace_item_properties"
         case specifics
@@ -278,6 +284,8 @@ public struct ProductAddBatchPayloadInner: Sendable, Codable, JSONEncodable, Has
         try container.encodeIfPresent(bestOffer, forKey: .bestOffer)
         try container.encodeIfPresent(quantity, forKey: .quantity)
         try container.encodeIfPresent(manageStock, forKey: .manageStock)
+        try container.encodeIfPresent(minOrderQuantity, forKey: .minOrderQuantity)
+        try container.encodeIfPresent(maxOrderQuantity, forKey: .maxOrderQuantity)
         try container.encodeIfPresent(productType, forKey: .productType)
         try container.encodeIfPresent(marketplaceItemProperties, forKey: .marketplaceItemProperties)
         try container.encodeIfPresent(specifics, forKey: .specifics)
