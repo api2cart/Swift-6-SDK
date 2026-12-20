@@ -504,6 +504,59 @@ open class OrderAPI {
     }
 
     /**
+     order.invoice.delete
+     
+     - parameter id: (query) Defines the invoice to delete, specified by the id order.invoice.list gives 
+     - parameter orderId: (query) Defines the order of the invoice 
+     - parameter storeId: (query) Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: AttributeValueDelete200Response
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func orderInvoiceDelete(id: String, orderId: String, storeId: String? = nil, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> AttributeValueDelete200Response {
+        return try await orderInvoiceDeleteWithRequestBuilder(id: id, orderId: orderId, storeId: storeId, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     order.invoice.delete
+     - DELETE /order.invoice.delete.json
+     - Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+     - API Key:
+       - type: apiKey x-store-key (HEADER)
+       - name: StoreKeyAuth
+     - API Key:
+       - type: apiKey x-api-key (HEADER)
+       - name: ApiKeyAuth
+     - parameter id: (query) Defines the invoice to delete, specified by the id order.invoice.list gives 
+     - parameter orderId: (query) Defines the order of the invoice 
+     - parameter storeId: (query) Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<AttributeValueDelete200Response> 
+     */
+    open class func orderInvoiceDeleteWithRequestBuilder(id: String, orderId: String, storeId: String? = nil, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<AttributeValueDelete200Response> {
+        let localVariablePath = "/order.invoice.delete.json"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "id": (wrappedValue: id.encodeToJSON(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "order_id": (wrappedValue: orderId.encodeToJSON(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "store_id": (wrappedValue: storeId?.encodeToJSON(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AttributeValueDelete200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      order.invoice.list
      
      - parameter count: (query) This parameter sets the entity amount that has to be retrieved. Max allowed count&#x3D;250 (optional, default to 10)
