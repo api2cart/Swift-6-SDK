@@ -201,6 +201,7 @@ open class OrderAPI {
      - parameter financialStatusIds: (query) Retrieves orders count specified by financial status ids (optional)
      - parameter fulfillmentChannel: (query) Retrieves order with a fulfillment channel (optional)
      - parameter fulfillmentStatus: (query) Create order with fulfillment status (optional)
+     - parameter returnStatus: (query) Counts orders quantity specified by return status (optional)
      - parameter shippingMethod: (query) Retrieve entities according to shipping method (optional)
      - parameter deliveryMethod: (query) Retrieves order with delivery method (optional)
      - parameter tags: (query) Order tags (optional)
@@ -215,8 +216,8 @@ open class OrderAPI {
      - returns: ModelResponseOrderCount
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func orderCount(orderIds: String? = nil, ids: String? = nil, customerId: String? = nil, storeId: String? = nil, customerEmail: String? = nil, orderStatus: String? = nil, orderStatusIds: [String]? = nil, ebayOrderStatus: String? = nil, financialStatus: String? = nil, financialStatusIds: [String]? = nil, fulfillmentChannel: String? = nil, fulfillmentStatus: String? = nil, shippingMethod: String? = nil, deliveryMethod: String? = nil, tags: String? = nil, shipNodeType: String? = nil, createdFrom: String? = nil, createdTo: String? = nil, modifiedFrom: String? = nil, modifiedTo: String? = nil, useLatestApiVersion: Bool? = nil, vendorId: String? = nil, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> ModelResponseOrderCount {
-        return try await orderCountWithRequestBuilder(orderIds: orderIds, ids: ids, customerId: customerId, storeId: storeId, customerEmail: customerEmail, orderStatus: orderStatus, orderStatusIds: orderStatusIds, ebayOrderStatus: ebayOrderStatus, financialStatus: financialStatus, financialStatusIds: financialStatusIds, fulfillmentChannel: fulfillmentChannel, fulfillmentStatus: fulfillmentStatus, shippingMethod: shippingMethod, deliveryMethod: deliveryMethod, tags: tags, shipNodeType: shipNodeType, createdFrom: createdFrom, createdTo: createdTo, modifiedFrom: modifiedFrom, modifiedTo: modifiedTo, useLatestApiVersion: useLatestApiVersion, vendorId: vendorId, apiConfiguration: apiConfiguration).execute().body
+    open class func orderCount(orderIds: String? = nil, ids: String? = nil, customerId: String? = nil, storeId: String? = nil, customerEmail: String? = nil, orderStatus: String? = nil, orderStatusIds: [String]? = nil, ebayOrderStatus: String? = nil, financialStatus: String? = nil, financialStatusIds: [String]? = nil, fulfillmentChannel: String? = nil, fulfillmentStatus: String? = nil, returnStatus: String? = nil, shippingMethod: String? = nil, deliveryMethod: String? = nil, tags: String? = nil, shipNodeType: String? = nil, createdFrom: String? = nil, createdTo: String? = nil, modifiedFrom: String? = nil, modifiedTo: String? = nil, useLatestApiVersion: Bool? = nil, vendorId: String? = nil, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> ModelResponseOrderCount {
+        return try await orderCountWithRequestBuilder(orderIds: orderIds, ids: ids, customerId: customerId, storeId: storeId, customerEmail: customerEmail, orderStatus: orderStatus, orderStatusIds: orderStatusIds, ebayOrderStatus: ebayOrderStatus, financialStatus: financialStatus, financialStatusIds: financialStatusIds, fulfillmentChannel: fulfillmentChannel, fulfillmentStatus: fulfillmentStatus, returnStatus: returnStatus, shippingMethod: shippingMethod, deliveryMethod: deliveryMethod, tags: tags, shipNodeType: shipNodeType, createdFrom: createdFrom, createdTo: createdTo, modifiedFrom: modifiedFrom, modifiedTo: modifiedTo, useLatestApiVersion: useLatestApiVersion, vendorId: vendorId, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -241,6 +242,7 @@ open class OrderAPI {
      - parameter financialStatusIds: (query) Retrieves orders count specified by financial status ids (optional)
      - parameter fulfillmentChannel: (query) Retrieves order with a fulfillment channel (optional)
      - parameter fulfillmentStatus: (query) Create order with fulfillment status (optional)
+     - parameter returnStatus: (query) Counts orders quantity specified by return status (optional)
      - parameter shippingMethod: (query) Retrieve entities according to shipping method (optional)
      - parameter deliveryMethod: (query) Retrieves order with delivery method (optional)
      - parameter tags: (query) Order tags (optional)
@@ -254,7 +256,7 @@ open class OrderAPI {
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ModelResponseOrderCount> 
      */
-    open class func orderCountWithRequestBuilder(orderIds: String? = nil, ids: String? = nil, customerId: String? = nil, storeId: String? = nil, customerEmail: String? = nil, orderStatus: String? = nil, orderStatusIds: [String]? = nil, ebayOrderStatus: String? = nil, financialStatus: String? = nil, financialStatusIds: [String]? = nil, fulfillmentChannel: String? = nil, fulfillmentStatus: String? = nil, shippingMethod: String? = nil, deliveryMethod: String? = nil, tags: String? = nil, shipNodeType: String? = nil, createdFrom: String? = nil, createdTo: String? = nil, modifiedFrom: String? = nil, modifiedTo: String? = nil, useLatestApiVersion: Bool? = nil, vendorId: String? = nil, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<ModelResponseOrderCount> {
+    open class func orderCountWithRequestBuilder(orderIds: String? = nil, ids: String? = nil, customerId: String? = nil, storeId: String? = nil, customerEmail: String? = nil, orderStatus: String? = nil, orderStatusIds: [String]? = nil, ebayOrderStatus: String? = nil, financialStatus: String? = nil, financialStatusIds: [String]? = nil, fulfillmentChannel: String? = nil, fulfillmentStatus: String? = nil, returnStatus: String? = nil, shippingMethod: String? = nil, deliveryMethod: String? = nil, tags: String? = nil, shipNodeType: String? = nil, createdFrom: String? = nil, createdTo: String? = nil, modifiedFrom: String? = nil, modifiedTo: String? = nil, useLatestApiVersion: Bool? = nil, vendorId: String? = nil, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<ModelResponseOrderCount> {
         let localVariablePath = "/order.count.json"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -273,6 +275,7 @@ open class OrderAPI {
             "financial_status_ids": (wrappedValue: financialStatusIds?.encodeToJSON(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "fulfillment_channel": (wrappedValue: fulfillmentChannel?.encodeToJSON(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "fulfillment_status": (wrappedValue: fulfillmentStatus?.encodeToJSON(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "return_status": (wrappedValue: returnStatus?.encodeToJSON(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "shipping_method": (wrappedValue: shippingMethod?.encodeToJSON(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "delivery_method": (wrappedValue: deliveryMethod?.encodeToJSON(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "tags": (wrappedValue: tags?.encodeToJSON(codableHelper: apiConfiguration.codableHelper), isExplode: true),

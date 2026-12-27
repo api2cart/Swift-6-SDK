@@ -1107,6 +1107,50 @@ open class CartAPI {
     }
 
     /**
+     cart.proxy_call
+     
+     - parameter cartProxyCall: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: ModelResponseCartProxyCall
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func cartProxyCall(cartProxyCall: CartProxyCall, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) async throws(ErrorResponse) -> ModelResponseCartProxyCall {
+        return try await cartProxyCallWithRequestBuilder(cartProxyCall: cartProxyCall, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     cart.proxy_call
+     - POST /cart.proxy_call.json
+     - Send a request to the API of the platform through API2Cart, which adds the store address and the credentials of the connection. The response of the platform is returned: its HTTP status, its body as it came and the following headers, with their names in lower case: <code>content-type</code>, <code>content-language</code>, <code>date</code>, <code>link</code>, <code>location</code>, <code>retry-after</code>. A response body larger than 10485760 bytes or not in UTF-8 is not returned. The request may be up to 60000 bytes. The method is available to the accounts whose plan includes the 'Proxy Call' feature; to activate it, please contact our support team. When <code>idempotency_key</code> is sent, the response of the platform is kept for it whatever the status, except for <code>401</code>, <code>429</code>: with these the platform did not process the request, so a request repeated with the same key is sent to the platform again.
+     - API Key:
+       - type: apiKey x-store-key (HEADER)
+       - name: StoreKeyAuth
+     - API Key:
+       - type: apiKey x-api-key (HEADER)
+       - name: ApiKeyAuth
+     - parameter cartProxyCall: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<ModelResponseCartProxyCall> 
+     */
+    open class func cartProxyCallWithRequestBuilder(cartProxyCall: CartProxyCall, apiConfiguration: OpenAPIClientAPIConfiguration = OpenAPIClientAPIConfiguration.shared) -> RequestBuilder<ModelResponseCartProxyCall> {
+        let localVariablePath = "/cart.proxy_call.json"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: cartProxyCall, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ModelResponseCartProxyCall>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      cart.script.add
      
      - parameter name: (query) The user-friendly script name (optional)

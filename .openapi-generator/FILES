@@ -102,6 +102,8 @@ Sources/OpenAPIClient/Models/CartMetaData.swift
 Sources/OpenAPIClient/Models/CartPickupLocation.swift
 Sources/OpenAPIClient/Models/CartPluginList200Response.swift
 Sources/OpenAPIClient/Models/CartPluginList200ResponseResult.swift
+Sources/OpenAPIClient/Models/CartProxyCall.swift
+Sources/OpenAPIClient/Models/CartProxyCallQueryInner.swift
 Sources/OpenAPIClient/Models/CartScriptAdd200Response.swift
 Sources/OpenAPIClient/Models/CartScriptAdd200ResponseResult.swift
 Sources/OpenAPIClient/Models/CartShippingMethod.swift
@@ -160,6 +162,7 @@ Sources/OpenAPIClient/Models/CustomerWishList.swift
 Sources/OpenAPIClient/Models/CustomerWishListItem.swift
 Sources/OpenAPIClient/Models/Discount.swift
 Sources/OpenAPIClient/Models/GiftCard.swift
+Sources/OpenAPIClient/Models/HttpHeader.swift
 Sources/OpenAPIClient/Models/Image.swift
 Sources/OpenAPIClient/Models/Info.swift
 Sources/OpenAPIClient/Models/Language.swift
@@ -180,6 +183,7 @@ Sources/OpenAPIClient/Models/ModelResponseCartGiftCardList.swift
 Sources/OpenAPIClient/Models/ModelResponseCartGiftcardCount.swift
 Sources/OpenAPIClient/Models/ModelResponseCartMetaDataList.swift
 Sources/OpenAPIClient/Models/ModelResponseCartMethods.swift
+Sources/OpenAPIClient/Models/ModelResponseCartProxyCall.swift
 Sources/OpenAPIClient/Models/ModelResponseCartScriptList.swift
 Sources/OpenAPIClient/Models/ModelResponseCartShippingZonesList.swift
 Sources/OpenAPIClient/Models/ModelResponseCategoryAssign.swift
@@ -420,6 +424,7 @@ Sources/OpenAPIClient/Models/ResponseCartGiftcardCountResult.swift
 Sources/OpenAPIClient/Models/ResponseCartGiftcardListResult.swift
 Sources/OpenAPIClient/Models/ResponseCartMetaDataListResult.swift
 Sources/OpenAPIClient/Models/ResponseCartMethodsResult.swift
+Sources/OpenAPIClient/Models/ResponseCartProxyCallResult.swift
 Sources/OpenAPIClient/Models/ResponseCartScriptListResult.swift
 Sources/OpenAPIClient/Models/ResponseCartShippingZonesListResult.swift
 Sources/OpenAPIClient/Models/ResponseCategoryAssignResult.swift
@@ -571,6 +576,8 @@ docs/CartMetaData.md
 docs/CartPickupLocation.md
 docs/CartPluginList200Response.md
 docs/CartPluginList200ResponseResult.md
+docs/CartProxyCall.md
+docs/CartProxyCallQueryInner.md
 docs/CartScriptAdd200Response.md
 docs/CartScriptAdd200ResponseResult.md
 docs/CartShippingMethod.md
@@ -631,6 +638,7 @@ docs/CustomerWishList.md
 docs/CustomerWishListItem.md
 docs/Discount.md
 docs/GiftCard.md
+docs/HttpHeader.md
 docs/Image.md
 docs/Info.md
 docs/Language.md
@@ -652,6 +660,7 @@ docs/ModelResponseCartGiftCardList.md
 docs/ModelResponseCartGiftcardCount.md
 docs/ModelResponseCartMetaDataList.md
 docs/ModelResponseCartMethods.md
+docs/ModelResponseCartProxyCall.md
 docs/ModelResponseCartScriptList.md
 docs/ModelResponseCartShippingZonesList.md
 docs/ModelResponseCategoryAssign.md
@@ -894,6 +903,7 @@ docs/ResponseCartGiftcardCountResult.md
 docs/ResponseCartGiftcardListResult.md
 docs/ResponseCartMetaDataListResult.md
 docs/ResponseCartMethodsResult.md
+docs/ResponseCartProxyCallResult.md
 docs/ResponseCartScriptListResult.md
 docs/ResponseCartShippingZonesListResult.md
 docs/ResponseCategoryAssignResult.md

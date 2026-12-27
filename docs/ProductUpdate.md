@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **pricesIncTax** | **Bool** | Indicates whether prices include tax. | [optional] [default to false]
 **price** | **Double** | Defines new product&#39;s price | [optional] 
 **oldPrice** | **Double** | Defines product&#39;s old price | [optional] 
-**specialPrice** | **Double** | Defines new product&#39;s special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price | [optional] 
+**specialPrice** | **Double** | Defines new product&#39;s special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price&lt;br/&gt;On Shopify, null removes the special price: the old price becomes the price unless price is passed; with old_price, null is skipped with a warning | [optional] 
 **spriceCreate** | **String** | Defines the date of special price creation | [optional] 
 **spriceExpire** | **String** | Defines the term of special price offer duration | [optional] 
 **costPrice** | **Double** | Defines new product&#39;s cost price | [optional] 

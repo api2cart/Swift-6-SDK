@@ -179,7 +179,7 @@ let ebayRuname = "ebayRuname_example" // String | The RuName value that eBay ass
 let ebayAccessToken = "ebayAccessToken_example" // String | Used to authenticate API requests. (optional)
 let ebayRefreshToken = "ebayRefreshToken_example" // String | Used to renew the access token. (optional)
 let ebayEnvironment = "ebayEnvironment_example" // String | eBay environment (optional)
-let ebaySiteId = 987 // Int | eBay global ID (optional) (default to 0)
+let ebaySiteId = 987 // Int | eBay global ID (optional)
 let ecwidAcessToken = "ecwidAcessToken_example" // String | Access token authorizing the app to access resources on behalf of a user (optional)
 let ecwidStoreId = "ecwidStoreId_example" // String | Store Id (optional)
 let lazadaAppId = "lazadaAppId_example" // String | Lazada App ID (optional)
@@ -379,7 +379,7 @@ Name | Type | Description  | Notes
  **ebayAccessToken** | **String** | Used to authenticate API requests. | [optional] 
  **ebayRefreshToken** | **String** | Used to renew the access token. | [optional] 
  **ebayEnvironment** | **String** | eBay environment | [optional] 
- **ebaySiteId** | **Int** | eBay global ID | [optional] [default to 0]
+ **ebaySiteId** | **Int** | eBay global ID | [optional] 
  **ecwidAcessToken** | **String** | Access token authorizing the app to access resources on behalf of a user | [optional] 
  **ecwidStoreId** | **String** | Store Id | [optional] 
  **lazadaAppId** | **String** | Lazada App ID | [optional] 

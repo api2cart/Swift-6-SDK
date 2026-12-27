@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**cartMetaDataUnset**](CartAPI.md#cartmetadataunset) | **DELETE** /cart.meta_data.unset.json | cart.meta_data.unset
 [**cartMethods**](CartAPI.md#cartmethods) | **GET** /cart.methods.json | cart.methods
 [**cartPluginList**](CartAPI.md#cartpluginlist) | **GET** /cart.plugin.list.json | cart.plugin.list
+[**cartProxyCall**](CartAPI.md#cartproxycall) | **POST** /cart.proxy_call.json | cart.proxy_call
 [**cartScriptAdd**](CartAPI.md#cartscriptadd) | **POST** /cart.script.add.json | cart.script.add
 [**cartScriptDelete**](CartAPI.md#cartscriptdelete) | **DELETE** /cart.script.delete.json | cart.script.delete
 [**cartScriptList**](CartAPI.md#cartscriptlist) | **GET** /cart.script.list.json | cart.script.list
@@ -1073,6 +1074,56 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **cartProxyCall**
+```swift
+    open class func cartProxyCall(cartProxyCall: CartProxyCall, completion: @escaping (_ data: ModelResponseCartProxyCall?, _ error: Error?) -> Void)
+```
+
+cart.proxy_call
+
+Send a request to the API of the platform through API2Cart, which adds the store address and the credentials of the connection. The response of the platform is returned: its HTTP status, its body as it came and the following headers, with their names in lower case: <code>content-type</code>, <code>content-language</code>, <code>date</code>, <code>link</code>, <code>location</code>, <code>retry-after</code>. A response body larger than 10485760 bytes or not in UTF-8 is not returned. The request may be up to 60000 bytes. The method is available to the accounts whose plan includes the 'Proxy Call' feature; to activate it, please contact our support team. When <code>idempotency_key</code> is sent, the response of the platform is kept for it whatever the status, except for <code>401</code>, <code>429</code>: with these the platform did not process the request, so a request repeated with the same key is sent to the platform again.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import OpenAPIClient
+
+let cartProxyCall = CartProxyCall(httpMethod: "httpMethod_example", path: "path_example", query: [CartProxyCall_query_inner(name: "name_example", value: "value_example")], body: "body_example", platformApiVersion: "platformApiVersion_example", idempotencyKey: "idempotencyKey_example") // CartProxyCall | 
+
+// cart.proxy_call
+CartAPI.cartProxyCall(cartProxyCall: cartProxyCall) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cartProxyCall** | [**CartProxyCall**](CartProxyCall.md) |  | 
+
+### Return type
+
+[**ModelResponseCartProxyCall**](ModelResponseCartProxyCall.md)
+
+### Authorization
+
+[StoreKeyAuth](../README.md#StoreKeyAuth), [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

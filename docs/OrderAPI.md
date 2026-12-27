@@ -214,7 +214,7 @@ Name | Type | Description  | Notes
 
 # **orderCount**
 ```swift
-    open class func orderCount(orderIds: String? = nil, ids: String? = nil, customerId: String? = nil, storeId: String? = nil, customerEmail: String? = nil, orderStatus: String? = nil, orderStatusIds: [String]? = nil, ebayOrderStatus: String? = nil, financialStatus: String? = nil, financialStatusIds: [String]? = nil, fulfillmentChannel: String? = nil, fulfillmentStatus: String? = nil, shippingMethod: String? = nil, deliveryMethod: String? = nil, tags: String? = nil, shipNodeType: String? = nil, createdFrom: String? = nil, createdTo: String? = nil, modifiedFrom: String? = nil, modifiedTo: String? = nil, useLatestApiVersion: Bool? = nil, vendorId: String? = nil, completion: @escaping (_ data: ModelResponseOrderCount?, _ error: Error?) -> Void)
+    open class func orderCount(orderIds: String? = nil, ids: String? = nil, customerId: String? = nil, storeId: String? = nil, customerEmail: String? = nil, orderStatus: String? = nil, orderStatusIds: [String]? = nil, ebayOrderStatus: String? = nil, financialStatus: String? = nil, financialStatusIds: [String]? = nil, fulfillmentChannel: String? = nil, fulfillmentStatus: String? = nil, returnStatus: String? = nil, shippingMethod: String? = nil, deliveryMethod: String? = nil, tags: String? = nil, shipNodeType: String? = nil, createdFrom: String? = nil, createdTo: String? = nil, modifiedFrom: String? = nil, modifiedTo: String? = nil, useLatestApiVersion: Bool? = nil, vendorId: String? = nil, completion: @escaping (_ data: ModelResponseOrderCount?, _ error: Error?) -> Void)
 ```
 
 order.count
@@ -238,6 +238,7 @@ let financialStatus = "financialStatus_example" // String | Counts orders quanti
 let financialStatusIds = ["inner_example"] // [String] | Retrieves orders count specified by financial status ids (optional)
 let fulfillmentChannel = "fulfillmentChannel_example" // String | Retrieves order with a fulfillment channel (optional)
 let fulfillmentStatus = "fulfillmentStatus_example" // String | Create order with fulfillment status (optional)
+let returnStatus = "returnStatus_example" // String | Counts orders quantity specified by return status (optional)
 let shippingMethod = "shippingMethod_example" // String | Retrieve entities according to shipping method (optional)
 let deliveryMethod = "deliveryMethod_example" // String | Retrieves order with delivery method (optional)
 let tags = "tags_example" // String | Order tags (optional)
@@ -250,7 +251,7 @@ let useLatestApiVersion = true // Bool | Use the latest platform API version (op
 let vendorId = "vendorId_example" // String | Counts orders specified by vendor id (optional)
 
 // order.count
-OrderAPI.orderCount(orderIds: orderIds, ids: ids, customerId: customerId, storeId: storeId, customerEmail: customerEmail, orderStatus: orderStatus, orderStatusIds: orderStatusIds, ebayOrderStatus: ebayOrderStatus, financialStatus: financialStatus, financialStatusIds: financialStatusIds, fulfillmentChannel: fulfillmentChannel, fulfillmentStatus: fulfillmentStatus, shippingMethod: shippingMethod, deliveryMethod: deliveryMethod, tags: tags, shipNodeType: shipNodeType, createdFrom: createdFrom, createdTo: createdTo, modifiedFrom: modifiedFrom, modifiedTo: modifiedTo, useLatestApiVersion: useLatestApiVersion, vendorId: vendorId) { (response, error) in
+OrderAPI.orderCount(orderIds: orderIds, ids: ids, customerId: customerId, storeId: storeId, customerEmail: customerEmail, orderStatus: orderStatus, orderStatusIds: orderStatusIds, ebayOrderStatus: ebayOrderStatus, financialStatus: financialStatus, financialStatusIds: financialStatusIds, fulfillmentChannel: fulfillmentChannel, fulfillmentStatus: fulfillmentStatus, returnStatus: returnStatus, shippingMethod: shippingMethod, deliveryMethod: deliveryMethod, tags: tags, shipNodeType: shipNodeType, createdFrom: createdFrom, createdTo: createdTo, modifiedFrom: modifiedFrom, modifiedTo: modifiedTo, useLatestApiVersion: useLatestApiVersion, vendorId: vendorId) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -278,6 +279,7 @@ Name | Type | Description  | Notes
  **financialStatusIds** | [**[String]**](String.md) | Retrieves orders count specified by financial status ids | [optional] 
  **fulfillmentChannel** | **String** | Retrieves order with a fulfillment channel | [optional] 
  **fulfillmentStatus** | **String** | Create order with fulfillment status | [optional] 
+ **returnStatus** | **String** | Counts orders quantity specified by return status | [optional] 
  **shippingMethod** | **String** | Retrieve entities according to shipping method | [optional] 
  **deliveryMethod** | **String** | Retrieves order with delivery method | [optional] 
  **tags** | **String** | Order tags | [optional] 

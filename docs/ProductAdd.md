@@ -69,6 +69,7 @@ Name | Type | Description | Notes
 **brandName** | **String** | Defines product brand name | [optional] 
 **imageUrl** | **String** | Image Url | [optional] 
 **imageName** | **String** | Defines image&#39;s name | [optional] 
+**imageContent** | **String** | Content (body) of the image file encoded in base64, an alternative to image_url. Can&#39;t be used together with image_url | [optional] 
 **additionalImageUrls** | **[String]** | Image Url | [optional] 
 **files** | [ProductAddFilesInner] | File Url | [optional] 
 **sizeChart** | [**ProductAddSizeChart**](ProductAddSizeChart.md) |  | [optional] 

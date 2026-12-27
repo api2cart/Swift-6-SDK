@@ -28,7 +28,7 @@ public struct ProductUpdate: Sendable, Codable, JSONEncodable, Hashable {
     public var price: Double?
     /** Defines product's old price */
     public var oldPrice: Double?
-    /** Defines new product's special price.<br/>On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price */
+    /** Defines new product's special price.<br/>On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price<br/>On Shopify, null removes the special price: the old price becomes the price unless price is passed; with old_price, null is skipped with a warning */
     public var specialPrice: Double?
     /** Defines the date of special price creation */
     public var spriceCreate: String?
